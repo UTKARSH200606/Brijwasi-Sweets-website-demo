@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brijwasi Sweets and Restaurant | Authentic Indian Flavors in Patna</title>
+    <meta name="description" content="Patna's favorite destination for pure ghee mithai, crispy dosas, and mouth-watering street food. Open daily 9 AM - 11 PM.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'saffron': '#FF9933',
+                        'saffron-dark': '#E67300',
+                        'pistachio': '#2D5F3F',
+                        'pistachio-light': '#3D7A52',
+                        'cream': '#FFF8E7',
+                        'cream-dark': '#F5E6C8',
+                    },
+                    fontFamily: {
+                        'retro': ['Playfair Display', 'serif'],
+                        'modern': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .font-retro {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Vintage Border Pattern */
+        .vintage-border {
+            border-image: repeating-linear-gradient(
+                45deg,
+                #FF9933,
+                #FF9933 10px,
+                #2D5F3F 10px,
+                #2D5F3F 20px
+            ) 4;
+        }
+
+        /* Decorative Pattern Background */
+        .pattern-bg {
+            background-color: #FFF8E7;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF9933' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hero Gradient Overlay */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(255, 153, 51, 0.85) 0%, rgba(45, 95, 63, 0.75) 100%);
+        }
+
+        /* Card Hover Effects */
+        .menu-card {
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(45, 95, 63, 0.15);
+        }
+
+        /* Navigation Active State */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF9933;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Scroll Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom {
+            overflow: hidden;
+        }
+
+        .img-zoom img {
+            transition: transform 0.5s ease;
+        }
+
+        .img-zoom:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Price Tag Styling */
+        .price-tag {
+            background: linear-gradient(135deg, #FF9933 0%, #E67300 100%);
+            color: white;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .price-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(255, 153, 51, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FFF8E7;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FF9933;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E67300;
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-800">
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-12 h-12 bg-saffron rounded-full flex items-center justify-center shadow-lg">
+                        <span class="text-white font-retro font-bold text-xl">B</span>
+                    </div>
+                    <div>
+                        <h1 class="font-retro text-xl md:text-2xl font-bold text-pistachio">Brijwasi</h1>
+                        <p class="text-xs text-saffron font-medium tracking-wider">SWEETS & RESTAURANT</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-pistachio hover:text-saffron font-medium transition-colors">Home</a>
+                    <a href="#menu" class="nav-link text-pistachio hover:text-saffron font-medium transition-colors">Our Menu</a>
+                    <a href="#sweets" class="nav-link text-pistachio hover:text-saffron font-medium transition-colors">Sweets</a>
+                    <a href="#contact" class="nav-link text-pistachio hover:text-saffron font-medium transition-colors">Contact</a>
+                    <a href="tel:+919264428184" class="bg-saffron text-white px-6 py-2 rounded-full font-semibold hover:bg-saffron-dark transition-all shadow-lg hover:shadow-xl">
+                        📞 Call Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-cream transition-colors">
+                    <svg class="w-6 h-6 text-pistachio" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-2xl md:hidden">
+            <div class="p-6">
+                <button id="close-menu-btn" class="absolute top-4 right-4 p-2 rounded-lg hover:bg-cream">
+                    <svg class="w-6 h-6 text-pistachio" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <div class="mt-8 flex flex-col space-y-4">
+                    <a href="#home" class="text-pistachio hover:text-saffron font-medium py-2 border-b border-cream-dark">Home</a>
+                    <a href="#menu" class="text-pistachio hover:text-saffron font-medium py-2 border-b border-cream-dark">Our Menu</a>
+                    <a href="#sweets" class="text-pistachio hover:text-saffron font-medium py-2 border-b border-cream-dark">Sweets</a>
+                    <a href="#contact" class="text-pistachio hover:text-saffron font-medium py-2 border-b border-cream-dark">Contact</a>
+                    <a href="tel:+919264428184" class="bg-saffron text-white px-6 py-3 rounded-full font-semibold text-center mt-4">
+                        📞 Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="http://googleusercontent.com/image_collection/image_retrieval/14143282505970859702" 
+                 alt="Brijwasi Sweets and Restaurant - Authentic Indian Cuisine" 
+                 class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 container mx-auto px-4 text-center text-white">
+            <div class="animate-fade-in-up">
+                <!-- Decorative Element -->
+                <div class="flex items-center justify-center mb-6">
+                    <div class="h-px w-16 bg-white/50"></div>
+                    <span class="mx-4 text-lg tracking-widest">✨ ESTD. ✨</span>
+                    <div class="h-px w-16 bg-white/50"></div>
+                </div>
+
+                <h1 class="font-retro text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight drop-shadow-lg">
+                    Authentic Flavors,<br>
+                    <span class="text-yellow-200">Unforgettable Sweets.</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl font-light mb-4 max-w-3xl mx-auto leading-relaxed">
+                    Welcome to Brijwasi
+                </p>
+                
+                <p class="text-base md:text-lg opacity-90 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Patna's favorite destination for pure ghee mithai, crispy dosas, and mouth-watering street food.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#menu" class="bg-white text-saffron px-8 py-4 rounded-full font-semibold text-lg hover:bg-yellow-50 transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                        Explore Our Menu 🍽️
+                    </a>
+                    <a href="#contact" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-saffron transition-all">
+                        Visit Us Today 📍
+                    </a>
+                </div>
+
+                <!-- Quick Info Badges -->
+                <div class="mt-12 flex flex-wrap justify-center gap-4">
+                    <div class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full">
+                        <span class="text-sm font-medium">🕘 Open Daily: 9 AM - 11 PM</span>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full">
+                        <span class="text-sm font-medium">📍 Khajpura, Patna</span>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full">
+                        <span class="text-sm font-medium">📞 +91 92644 28184</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20 pattern-bg">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-saffron font-semibold tracking-wider uppercase text-sm">Why Choose Us</span>
+                <h2 class="font-retro text-4xl md:text-5xl font-bold text-pistachio mt-3 mb-4">
+                    The Brijwasi Promise
+                </h2>
+                <div class="w-24 h-1 bg-saffron mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Three Pillars Grid -->
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Pillar 1: Pure Ghee -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 text-center group">
+                    <div class="w-20 h-20 bg-saffron/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-saffron/20 transition-colors">
+                        <span class="text-5xl">🫕</span>
+                    </div>
+                    <h3 class="font-retro text-2xl font-bold text-pistachio mb-4">100% Pure Ghee Sweets</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Every sweet is crafted with love using only the finest quality pure ghee, ensuring authentic taste and traditional richness in every bite.
+                    </p>
+                    <div class="mt-6 inline-block bg-saffron/10 text-saffron px-4 py-2 rounded-full text-sm font-semibold">
+                        Traditional Recipe ✨
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Multi-Cuisine -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 text-center group">
+                    <div class="w-20 h-20 bg-pistachio/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-pistachio/20 transition-colors">
+                        <span class="text-5xl">🍽️</span>
+                    </div>
+                    <h3 class="font-retro text-2xl font-bold text-pistachio mb-4">Multi-Cuisine Family Dining</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        From North Indian curries to South Indian dosas and street-style chaats – we serve flavors from across India under one roof.
+                    </p>
+                    <div class="mt-6 inline-block bg-pistachio/10 text-pistachio px-4 py-2 rounded-full text-sm font-semibold">
+                        Variety & Taste 🌶️
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Convenient Services -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 text-center group">
+                    <div class="w-20 h-20 bg-saffron/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-saffron/20 transition-colors">
+                        <span class="text-5xl">🚗</span>
+                    </div>
+                    <h3 class="font-retro text-2xl font-bold text-pistachio mb-4">Convenient Services</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Enjoy hassle-free takeaway service and complimentary parking space. We make your dining experience comfortable and convenient.
+                    </p>
+                    <div class="mt-6 inline-block bg-saffron/10 text-saffron px-4 py-2 rounded-full text-sm font-semibold">
+                        Customer First 💚
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Sneak Peek Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-saffron font-semibold tracking-wider uppercase text-sm">Our Specialities</span>
+                <h2 class="font-retro text-4xl md:text-5xl font-bold text-pistachio mt-3 mb-4">
+                    Menu Sneak Peek
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    Discover our handcrafted delicacies made with love, tradition, and the finest ingredients
+                </p>
+                <div class="w-24 h-1 bg-saffron mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <!-- Category 1: Signature Sweets -->
+            <div id="sweets" class="mb-16">
+                <div class="flex items-center justify-center mb-8">
+                    <div class="h-px bg-saffron/30 flex-1"></div>
+                    <h3 class="font-retro text-3xl font-bold text-pistachio px-6 flex items-center">
+                        <span class="mr-3">🍬</span> Signature Sweets
+                    </h3>
+                    <div class="h-px bg-saffron/30 flex-1"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Jalebi Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48 relative">
+                            <img src="jalebi.jpg" 
+                                 alt="Pure Ghee Jalebis - Brijwasi Specialty" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute top-3 right-3 bg-red-500 text-white text-xs px-3 py-1 rounded-full font-bold shadow-lg">
+                                ⭐ BESTSELLER
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Pure Ghee Jalebis</h4>
+                            <p class="text-gray-600 text-sm mb-3">Crispy, spiral perfection soaked in sugar syrup – our signature dish! (250g)</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-saffron text-white text-xs px-3 py-1 rounded-full font-semibold">Pure Ghee ✨</span>
+                                <span class="price-tag">₹50</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rasmalai Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48">
+                            <img src="rasmalai.jpg" 
+                                 alt="Rasmalai" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x300?text=Rasmalai+%26+Rajbhog'">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Rasmalai & Rajbhog</h4>
+                            <p class="text-gray-600 text-sm mb-3">Soft, spongy discs dipped in creamy, saffron-infused milk. (4 pcs)</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-pistachio text-white text-xs px-3 py-1 rounded-full font-semibold">🥛 Creamy Delight</span>
+                                <span class="price-tag">₹70</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gajar Halwa Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48">
+                            <img src="gajarahalwa.jpg" 
+                                 alt="Gajar Halwa - Carrot Pudding" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x300?text=Gajar+Halwa'">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Gajar Halwa</h4>
+                            <p class="text-gray-600 text-sm mb-3">Rich carrot pudding slow-cooked with pure ghee, nuts & khoya. (250g)</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-orange-500 text-white text-xs px-3 py-1 rounded-full font-semibold">🥕 Seasonal</span>
+                                <span class="price-tag">₹80</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rosogolla & Gulab Jamun Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48">
+                            <img src="rasgulla.jpg" 
+                                 alt="Rosogolla & Gulab Jamun" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x300?text=Rosogolla+%26+Gulab+Jamun'">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Rosogolla & Gulab Jamun</h4>
+                            <p class="text-gray-600 text-sm mb-3">Classic Bengali sweets – spongy and syrup-soaked perfection. (6 pcs)</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-red-500 text-white text-xs px-3 py-1 rounded-full font-semibold">❤️ Classic</span>
+                                <span class="price-tag">₹60</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2: South Indian Delights -->
+            <div class="mb-16">
+                <div class="flex items-center justify-center mb-8">
+                    <div class="h-px bg-pistachio/30 flex-1"></div>
+                    <h3 class="font-retro text-3xl font-bold text-pistachio px-6 flex items-center">
+                        <span class="mr-3">🥘</span> South Indian Delights
+                    </h3>
+                    <div class="h-px bg-pistachio/30 flex-1"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <!-- Masala Dosa Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-56">
+                            <img src="masaladosa.jpg" 
+                                 alt="Masala Dosa - Crispy South Indian Crepe" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Masala Dosa</h4>
+                            <p class="text-gray-600 text-sm mb-3">Golden crispy crepe filled with spiced potato masala, served with sambar & chutney.</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-green-600 text-white text-xs px-3 py-1 rounded-full font-semibold">🔥 Crispy</span>
+                                <span class="price-tag">₹90</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Idli Sambhar Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-56">
+                            <img src="idli.jpg" 
+                                 alt="Idli Sambhar - Soft Steamed Rice Cakes" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x350?text=Idli+Sambhar'">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Idli Sambhar</h4>
+                            <p class="text-gray-600 text-sm mb-3">Soft, steamed rice cakes served with flavorful lentil soup and coconut chutneys. (4 pcs)</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-teal-600 text-white text-xs px-3 py-1 rounded-full font-semibold">☁️ Healthy</span>
+                                <span class="price-tag">₹60</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional South Indian Item Placeholder -->
+                    <div class="menu-card bg-gradient-to-br from-pistachio to-pistachio-light rounded-2xl overflow-hidden shadow-md flex items-center justify-center min-h-[420px]">
+                        <div class="text-center text-white p-6">
+                            <span class="text-6xl block mb-4">🥢</span>
+                            <h4 class="font-retro text-2xl font-bold mb-2">More Delicacies</h4>
+                            <p class="opacity-90 mb-4">Uttapam, Medu Vada, Pongal & more starting from ₹70!</p>
+                            <span class="inline-block bg-white/20 text-white text-sm px-4 py-2 rounded-full font-semibold">Visit us to explore</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 3: Chaat & Snacks -->
+            <div>
+                <div class="flex items-center justify-center mb-8">
+                    <div class="h-px bg-saffron/30 flex-1"></div>
+                    <h3 class="font-retro text-3xl font-bold text-pistachio px-6 flex items-center">
+                        <span class="mr-3">🌶️</span> Chaat & Snacks
+                    </h3>
+                    <div class="h-px bg-saffron/30 flex-1"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Raj Kachodi Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48">
+                            <img src="rajkachodi.jpg" 
+                                 alt="Raj Kachodi - Spicy Stuffed Pastry" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Raj Kachodi</h4>
+                            <p class="text-gray-600 text-sm mb-3">Crispy, hollow pastry stuffed with spicy potato filling and tangy chutneys.</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-yellow-600 text-white text-xs px-3 py-1 rounded-full font-semibold">👑 Royal</span>
+                                <span class="price-tag">₹70</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Choley Bhature Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48">
+                            <img src="cholebhature.jpg" 
+                                 alt="Choley Bhature" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x300?text=Choley+Bhature'">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Choley Bhature</h4>
+                            <p class="text-gray-600 text-sm mb-3">Fluffy fried bread paired with spicy chickpea curry – Delhi style!</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-amber-700 text-white text-xs px-3 py-1 rounded-full font-semibold">🍛 Hearty</span>
+                                <span class="price-tag">₹100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tikki Chaat Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48">
+                            <img src="tikkichaat.jpg" 
+                                 alt="Tikki Chaat" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x300?text=Tikki+Chaat'">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Tikki Chaat</h4>
+                            <p class="text-gray-600 text-sm mb-3">Crispy potato patties topped with yogurt, chutneys, and sev.</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-red-600 text-white text-xs px-3 py-1 rounded-full font-semibold">🌋 Spicy</span>
+                                <span class="price-tag">₹60</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Momos Card -->
+                    <div class="menu-card bg-cream rounded-2xl overflow-hidden shadow-md">
+                        <div class="img-zoom h-48">
+                            <img src="momos.jpg" 
+                                 alt="Veg & Paneer Momos" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x300?text=Momos'">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-retro text-xl font-bold text-pistachio mb-2">Veg & Paneer Momos</h4>
+                            <p class="text-gray-600 text-sm mb-3">Steamed dumplings filled with fresh vegetables or paneer. (8 pcs)</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="inline-block bg-indigo-600 text-white text-xs px-3 py-1 rounded-full font-semibold">🥟 Trending</span>
+                                <span class="price-tag">₹100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Full Menu CTA -->
+            <div class="text-center mt-16">
+                <div class="bg-gradient-to-r from-saffron to-saffron-dark rounded-3xl p-10 max-w-3xl mx-auto shadow-2xl">
+                    <h3 class="font-retro text-3xl font-bold text-white mb-4">Hungry for More?</h3>
+                    <p class="text-white/90 mb-6 text-lg">Visit our restaurant to explore the complete menu with daily specials and seasonal delights!</p>
+                    <div class="flex flex-wrap justify-center gap-4 mb-6">
+                        <div class="bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full text-white text-sm">
+                            🍛 Thali Meals from ₹150
+                        </div>
+                        <div class="bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full text-white text-sm">
+                            🧁 Special Combos Available
+                        </div>
+                        <div class="bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full text-white text-sm">
+                            🎉 Festival Specials
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-block bg-white text-saffron px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Get Directions 🗺️
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Trust Section -->
+    <section class="py-20 pattern-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-saffron font-semibold tracking-wider uppercase text-sm">Trusted by Locals</span>
+                <h2 class="font-retro text-4xl md:text-5xl font-bold text-pistachio mt-3 mb-4">
+                    What People Say
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg relative">
+                    <div class="text-saffron text-4xl absolute top-6 right-6 opacity-20">"</div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-saffron text-lg">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Best jalebis in Patna! The pure ghee taste takes me back to childhood. Absolutely divine sweets and amazing service. Great value for money!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-saffron/20 rounded-full flex items-center justify-center font-bold text-saffron">RK</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-pistachio">Rahul Kumar</p>
+                            <p class="text-sm text-gray-500">Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg relative">
+                    <div class="text-saffron text-4xl absolute top-6 right-6 opacity-20">"</div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-saffron text-lg">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Family loves their dosas! Crispy, flavorful, and served hot. Great place for multi-cuisine dining with kids-friendly options too. Prices are very reasonable!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-pistachio/20 rounded-full flex items-center justify-center font-bold text-pistachio">PS</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-pistachio">Priya Sharma</p>
+                            <p class="text-sm text-gray-500">Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg relative">
+                    <div class="text-saffron text-4xl absolute top-6 right-6 opacity-20">"</div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-saffron text-lg">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Their chaat section is incredible! Raj Kachodi and Tikki Chaat are must-tries. Perfect blend of spices and freshness every time. Affordable too!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-saffron/20 rounded-full flex items-center justify-center font-bold text-saffron">AM</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-pistachio">Amit Mishra</p>
+                            <p class="text-sm text-gray-500">Local Resident</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-saffron font-semibold tracking-wider uppercase text-sm">Find Us</span>
+                <h2 class="font-retro text-4xl md:text-5xl font-bold text-pistachio mt-3 mb-4">
+                    Visit Brijwasi Today
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    We'd love to serve you! Come experience the authentic taste of tradition.
+                </p>
+                <div class="w-24 h-1 bg-saffron mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <!-- Address Card -->
+                    <div class="bg-cream rounded-2xl p-8 shadow-md">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-saffron rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <span class="text-2xl">📍</span>
+                            </div>
+                            <div>
+                                <h3 class="font-retro text-2xl font-bold text-pistachio mb-2">Our Address</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    Madhuri Complex, Ashiyani Digha Road,<br>
+                                    Khajpura, Patna, Bihar 800014
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone Card -->
+                    <div class="bg-cream rounded-2xl p-8 shadow-md">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-pistachio rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <span class="text-2xl">📞</span>
+                            </div>
+                            <div>
+                                <h3 class="font-retro text-2xl font-bold text-pistachio mb-2">Call Us</h3>
+                                <a href="tel:+919264428184" class="text-2xl font-bold text-saffron hover:text-saffron-dark transition-colors">
+                                    +91 92644 28184
+                                </a>
+                                <p class="text-gray-600 mt-2">For orders, reservations, or inquiries</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hours Card -->
+                    <div class="bg-cream rounded-2xl p-8 shadow-md">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-saffron rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <span class="text-2xl">🕘</span>
+                            </div>
+                            <div>
+                                <h3 class="font-retro text-2xl font-bold text-pistachio mb-2">Working Hours</h3>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-700 font-medium">Monday - Sunday</span>
+                                        <span class="text-saffron font-bold">9:00 AM – 11:00 PM</span>
+                                    </div>
+                                    <div class="mt-3 inline-flex items-center bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
+                                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                                        Open Now! ✨
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Highlights -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white border-2 border-saffron/20 rounded-xl p-4 text-center">
+                            <span class="text-3xl block mb-2">🥡</span>
+                            <p class="font-semibold text-pistachio">Takeaway Available</p>
+                        </div>
+                        <div class="bg-white border-2 border-pistachio/20 rounded-xl p-4 text-center">
+                            <span class="text-3xl block mb-2">🅿️</span>
+                            <p class="font-semibold text-pistachio">Free Parking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Integration -->
+                <div class="rounded-2xl overflow-hidden shadow-2xl h-full min-h-[500px]">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d899.4443717971815!2d85.08094426955554!3d25.612309207918056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed57ed653013ff%3A0xd469ac2754b49583!2sBrijwasi%20Sweets%20and%20Restaurant!5e0!3m2!1sen!2sin!4v1777994777176!5m2!1sen!2sin"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; min-height: 500px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Brijwasi Sweets and Restaurant Location - Madhuri Complex, Ashiyani Digha Road, Khajpura, Patna">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pistachio text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand Column -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-14 h-14 bg-saffron rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-white font-retro font-bold text-2xl">B</span>
+                        </div>
+                        <div>
+                            <h3 class="font-retro text-2xl font-bold">Brijwasi</h3>
+                            <p class="text-saffron text-sm tracking-wider font-medium">SWEETS & RESTAURANT</p>
+                        </div>
+                    </div>
+                    <p class="text-white/80 leading-relaxed mb-6 max-w-md">
+                        A cherished local culinary hub famous for pure ghee Jalebis, authentic South Indian dosas, and spicy North Indian chaats. Serving Patna with love since generations.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-saffron transition-colors" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-saffron transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-saffron transition-colors" aria-label="WhatsApp">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-retro text-xl font-bold mb-6 text-saffron">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-white/80 hover:text-saffron transition-colors">Home</a></li>
+                        <li><a href="#menu" class="text-white/80 hover:text-saffron transition-colors">Our Menu</a></li>
+                        <li><a href="#sweets" class="text-white/80 hover:text-saffron transition-colors">Signature Sweets</a></li>
+                        <li><a href="#contact" class="text-white/80 hover:text-saffron transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-retro text-xl font-bold mb-6 text-saffron">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <span class="text-saffron mt-1">📍</span>
+                            <span class="text-white/80 text-sm">Madhuri Complex, Ashiyani Digha Road, Khajpura, Patna</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-saffron">📞</span>
+                            <a href="tel:+919264428184" class="text-white/80 hover:text-saffron transition-colors text-sm">+91 92644 28184</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-saffron">🕘</span>
+                            <span class="text-white/80 text-sm">Daily: 9 AM - 11 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/20 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-white/60 text-sm text-center md:text-left">
+                        © 2024 Brijwasi Sweets and Restaurant. All rights reserved. Made with ❤️ in Patna.
+                    </p>
+                    <div class="flex items-center space-x-2 text-white/60 text-sm">
+                        <span>✨ Serving Authentic Indian Flavors Since Generations ✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919264428184?text=Hi%20Brijwasi!%20I'd%20like%20to%20place%20an%20order." 
+       target="_blank"
+       class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-2xl hover:bg-green-600 transition-all hover:scale-110 z-50"
+       aria-label="Chat on WhatsApp">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" 
+            class="fixed bottom-6 left-6 w-12 h-12 bg-saffron text-white rounded-full shadow-2xl hover:bg-saffron-dark transition-all opacity-0 invisible z-50 flex items-center justify-center"
+            aria-label="Back to Top">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Close mobile menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Navbar Background Change on Scroll
+        const header = document.querySelector('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Simple animation on scroll (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all menu cards
+        document.querySelectorAll('.menu-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
